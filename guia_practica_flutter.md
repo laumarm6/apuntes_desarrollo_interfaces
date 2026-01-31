@@ -8,7 +8,7 @@ Esta guía te enseña paso a paso cómo añadir:
 
 ---
 
-## 📋 Índice
+## Índice
 
 1. [Añadir un Nuevo Botón](#1-añadir-un-nuevo-botón)
 2. [Añadir un Nuevo Apartado en el Menú](#2-añadir-un-nuevo-apartado-en-el-menú)
@@ -19,11 +19,11 @@ Esta guía te enseña paso a paso cómo añadir:
 
 ## 1. Añadir un Nuevo Botón
 
-### ✅ Paso 1.1: Decidir dónde añadir el botón
+### Paso 1.1: Decidir dónde añadir el botón
 
 Identifica en qué pantalla quieres añadir el botón. Por ejemplo, en `pantalla_chat.dart`.
 
-### ✅ Paso 1.2: Usar el widget BotonPersonalizado existente
+### Paso 1.2: Usar el widget BotonPersonalizado existente
 
 El proyecto ya tiene un widget reutilizable en `lib/widgets/boton_personalizado.dart` que encapsula un botón circular con icono.
 
@@ -44,7 +44,7 @@ BotonPersonalizado(
 )
 ```
 
-### ✅ Paso 1.3: Añadir el botón a la interfaz
+### Paso 1.3: Añadir el botón a la interfaz
 
 Ubica el botón en el layout de tu pantalla. Por ejemplo, añadirlo junto a otros botones en un Row:
 
@@ -70,7 +70,7 @@ Row(
 )
 ```
 
-### ✅ Paso 1.4: Implementar la función del botón
+### Paso 1.4: Implementar la función del botón
 
 Define el método que se ejecutará al pulsar el botón:
 
@@ -82,7 +82,7 @@ void _abrirCamara() {
 }
 ```
 
-### ✅ Paso 1.5: Añadir accesibilidad (Opcional pero recomendado)
+### Paso 1.5: Añadir accesibilidad (Opcional pero recomendado)
 
 Envuelve el botón en un widget Semantics para mejorar la accesibilidad:
 
@@ -101,7 +101,7 @@ Semantics(
 
 ## 2. Añadir un Nuevo Apartado en el Menú
 
-### ✅ Paso 2.1: Crear la nueva pantalla
+### Paso 2.1: Crear la nueva pantalla
 
 Crea un nuevo archivo en `lib/screens/` para tu nueva pantalla. Por ejemplo, `pantalla_configuracion.dart`:
 
@@ -134,7 +134,7 @@ class PantallaConfiguracion extends StatelessWidget {
 }
 ```
 
-### ✅ Paso 2.2: Registrar la ruta en main.dart
+### Paso 2.2: Registrar la ruta en main.dart
 
 Abre `lib/main.dart` y añade:
 
@@ -156,7 +156,7 @@ routes: {
 },
 ```
 
-### ✅ Paso 2.3: Añadir el elemento al menú lateral
+### Paso 2.3: Añadir el elemento al menú lateral
 
 Abre `lib/widgets/menu.dart` y añade un nuevo `ListTile` en el `ListView`:
 
@@ -267,7 +267,7 @@ class MenuLateral extends StatelessWidget {
 }
 ```
 
-### ✅ Paso 2.4: Verificar
+### Paso 2.4: Verificar
 
 Ejecuta la app con `flutter run` y verifica que:
 - El nuevo elemento aparece en el menú lateral
@@ -280,17 +280,17 @@ Ejecuta la app con `flutter run` y verifica que:
 
 Los tests unitarios verifican la lógica de negocio sin interfaz gráfica.
 
-### ✅ Paso 3.1: Identificar qué probar
+### Paso 3.1: Identificar qué probar
 
 Por ejemplo, probar el modelo `Mensaje` o alguna función del `ChatViewModel`.
 
-### ✅ Paso 3.2: Crear el archivo de test
+### Paso 3.2: Crear el archivo de test
 
 Crea un nuevo archivo en `test/` siguiendo la estructura del proyecto. Por ejemplo, para probar un nuevo modelo:
 
 **Archivo:** `test/models/usuario_test.dart`
 
-### ✅ Paso 3.3: Escribir el test
+### Paso 3.3: Escribir el test
 
 Estructura básica siguiendo el patrón del proyecto:
 
@@ -329,7 +329,7 @@ void main() {
 }
 ```
 
-### ✅ Paso 3.4: Ejecutar el test
+### Paso 3.4: Ejecutar el test
 
 Desde la terminal:
 
@@ -343,7 +343,7 @@ O para ejecutar todos los tests:
 flutter test
 ```
 
-### ✅ Ejemplo siguiendo el patrón del proyecto
+### Ejemplo siguiendo el patrón del proyecto
 
 Basándonos en `mensaje_test.dart`:
 
@@ -380,15 +380,15 @@ void main() {
 
 Los tests de widget verifican que la interfaz se construye correctamente.
 
-### ✅ Paso 4.1: Identificar el widget a probar
+### Paso 4.1: Identificar el widget a probar
 
 Por ejemplo, probar que la nueva pantalla de configuración se muestra correctamente.
 
-### ✅ Paso 4.2: Crear el archivo de test
+### Paso 4.2: Crear el archivo de test
 
 **Archivo:** `test/screens/pantalla_configuracion_test.dart`
 
-### ✅ Paso 4.3: Escribir el test
+### Paso 4.3: Escribir el test
 
 Estructura siguiendo el patrón del proyecto:
 
@@ -426,7 +426,7 @@ void main() {
 }
 ```
 
-### ✅ Paso 4.4: Test de widget con Provider (si usa estado)
+### Paso 4.4: Test de widget con Provider (si usa estado)
 
 Si tu widget depende de un Provider (como `PantallaChat`), debes incluirlo:
 
@@ -456,7 +456,7 @@ void main() {
 }
 ```
 
-### ✅ Paso 4.5: Ejecutar los tests de widget
+### Paso 4.5: Ejecutar los tests de widget
 
 ```bash
 flutter test test/screens/pantalla_configuracion_test.dart
@@ -464,42 +464,8 @@ flutter test test/screens/pantalla_configuracion_test.dart
 
 ---
 
-## 📦 Estructura de Archivos Final
 
-Después de seguir esta guía, tu proyecto debería tener esta estructura:
-
-```
-lib/
-├── main.dart (rutas actualizadas)
-├── models/
-│   ├── mensaje.dart
-│   └── usuario.dart (nuevo modelo de ejemplo)
-├── screens/
-│   ├── pantalla_chat.dart (con nuevo botón)
-│   ├── pantalla_ayuda.dart
-│   ├── pantalla_informes.dart
-│   ├── pantalla_lista_chats.dart
-│   └── pantalla_configuracion.dart (nueva pantalla)
-├── viewmodels/
-│   └── chat_view_model.dart
-└── widgets/
-    ├── boton_personalizado.dart
-    ├── menu.dart (con nuevo elemento)
-    ├── message_bubble.dart
-    └── grafico_barra.dart
-
-test/
-├── models/
-│   ├── mensaje_test.dart
-│   └── usuario_test.dart (nuevo test unitario)
-└── screens/
-    ├── pantalla_chat_test.dart
-    └── pantalla_configuracion_test.dart (nuevo test de widget)
-```
-
----
-
-## 🎯 Resumen de Comandos Útiles
+## Resumen de Comandos Útiles
 
 ```bash
 # Ejecutar la aplicación
@@ -523,7 +489,7 @@ flutter format .
 
 ---
 
-## ✅ Checklist de Verificación
+## Checklist de Verificación
 
 ### Al añadir un botón:
 - [ ] He usado `BotonPersonalizado` o creado un widget reutilizable
@@ -554,7 +520,7 @@ flutter format .
 
 ---
 
-## 📚 Recursos Adicionales
+## Recursos Adicionales
 
 - [Documentación oficial de Flutter Testing](https://docs.flutter.dev/testing)
 - [Widget Testing en Flutter](https://docs.flutter.dev/cookbook/testing/widget/introduction)
