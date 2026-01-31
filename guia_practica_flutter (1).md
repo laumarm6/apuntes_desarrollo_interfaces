@@ -1,14 +1,7 @@
 # Guía Práctica: Añadir Funcionalidades a Flutter App Chat
 
-Esta guía te enseña paso a paso cómo añadir:
-1. Un nuevo botón
-2. Un nuevo apartado en el menú
-3. Un test unitario
-4. Un test de widget
 
----
-
-## 📋 Índice
+## Índice
 
 1. [Añadir un Nuevo Botón](#1-añadir-un-nuevo-botón)
 2. [Añadir un Nuevo Apartado en el Menú](#2-añadir-un-nuevo-apartado-en-el-menú)
@@ -21,11 +14,11 @@ Esta guía te enseña paso a paso cómo añadir:
 
 ## 1. Añadir un Nuevo Botón
 
-### ✅ Paso 1.1: Decidir dónde añadir el botón
+### Paso 1.1: Decidir dónde añadir el botón
 
 Identifica en qué pantalla quieres añadir el botón. Por ejemplo, en `pantalla_chat.dart`.
 
-### ✅ Paso 1.2: Usar el widget BotonPersonalizado existente
+### Paso 1.2: Usar el widget BotonPersonalizado existente
 
 El proyecto ya tiene un widget reutilizable en `lib/widgets/boton_personalizado.dart` que encapsula un botón circular con icono.
 
@@ -46,7 +39,7 @@ BotonPersonalizado(
 )
 ```
 
-### ✅ Paso 1.3: Añadir el botón a la interfaz
+### Paso 1.3: Añadir el botón a la interfaz
 
 Ubica el botón en el layout de tu pantalla. Por ejemplo, añadirlo junto a otros botones en un Row:
 
@@ -72,7 +65,7 @@ Row(
 )
 ```
 
-### ✅ Paso 1.4: Implementar la función del botón
+### Paso 1.4: Implementar la función del botón
 
 Define el método que se ejecutará al pulsar el botón:
 
@@ -84,7 +77,7 @@ void _abrirCamara() {
 }
 ```
 
-### ✅ Paso 1.5: Añadir accesibilidad (Opcional pero recomendado)
+### Paso 1.5: Añadir accesibilidad (Opcional pero recomendado)
 
 Envuelve el botón en un widget Semantics para mejorar la accesibilidad:
 
@@ -103,7 +96,7 @@ Semantics(
 
 ## 2. Añadir un Nuevo Apartado en el Menú
 
-### ✅ Paso 2.1: Crear la nueva pantalla
+### Paso 2.1: Crear la nueva pantalla
 
 Crea un nuevo archivo en `lib/screens/` para tu nueva pantalla. Por ejemplo, `pantalla_configuracion.dart`:
 
@@ -136,7 +129,7 @@ class PantallaConfiguracion extends StatelessWidget {
 }
 ```
 
-### ✅ Paso 2.2: Registrar la ruta en main.dart
+### Paso 2.2: Registrar la ruta en main.dart
 
 Abre `lib/main.dart` y añade:
 
@@ -158,7 +151,7 @@ routes: {
 },
 ```
 
-### ✅ Paso 2.3: Añadir el elemento al menú lateral
+### Paso 2.3: Añadir el elemento al menú lateral
 
 Abre `lib/widgets/menu.dart` y añade un nuevo `ListTile` en el `ListView`:
 
@@ -269,7 +262,7 @@ class MenuLateral extends StatelessWidget {
 }
 ```
 
-### ✅ Paso 2.4: Verificar
+### Paso 2.4: Verificar
 
 Ejecuta la app con `flutter run` y verifica que:
 - El nuevo elemento aparece en el menú lateral
@@ -282,17 +275,17 @@ Ejecuta la app con `flutter run` y verifica que:
 
 Los tests unitarios verifican la lógica de negocio sin interfaz gráfica.
 
-### ✅ Paso 3.1: Identificar qué probar
+### Paso 3.1: Identificar qué probar
 
 Por ejemplo, probar el modelo `Mensaje` o alguna función del `ChatViewModel`.
 
-### ✅ Paso 3.2: Crear el archivo de test
+### Paso 3.2: Crear el archivo de test
 
 Crea un nuevo archivo en `test/` siguiendo la estructura del proyecto. Por ejemplo, para probar un nuevo modelo:
 
 **Archivo:** `test/models/usuario_test.dart`
 
-### ✅ Paso 3.3: Escribir el test
+### Paso 3.3: Escribir el test
 
 Estructura básica siguiendo el patrón del proyecto:
 
@@ -331,7 +324,7 @@ void main() {
 }
 ```
 
-### ✅ Paso 3.4: Ejecutar el test
+### Paso 3.4: Ejecutar el test
 
 Desde la terminal:
 
@@ -345,7 +338,7 @@ O para ejecutar todos los tests:
 flutter test
 ```
 
-### ✅ Ejemplo siguiendo el patrón del proyecto
+### Ejemplo siguiendo el patrón del proyecto
 
 Basándonos en `mensaje_test.dart`:
 
@@ -382,15 +375,15 @@ void main() {
 
 Los tests de widget verifican que la interfaz se construye correctamente.
 
-### ✅ Paso 4.1: Identificar el widget a probar
+### Paso 4.1: Identificar el widget a probar
 
 Por ejemplo, probar que la nueva pantalla de configuración se muestra correctamente.
 
-### ✅ Paso 4.2: Crear el archivo de test
+### Paso 4.2: Crear el archivo de test
 
 **Archivo:** `test/screens/pantalla_configuracion_test.dart`
 
-### ✅ Paso 4.3: Escribir el test
+### Paso 4.3: Escribir el test
 
 Estructura siguiendo el patrón del proyecto:
 
@@ -428,7 +421,7 @@ void main() {
 }
 ```
 
-### ✅ Paso 4.4: Test de widget con Provider (si usa estado)
+### Paso 4.4: Test de widget con Provider (si usa estado)
 
 Si tu widget depende de un Provider (como `PantallaChat`), debes incluirlo:
 
@@ -458,7 +451,7 @@ void main() {
 }
 ```
 
-### ✅ Paso 4.5: Ejecutar los tests de widget
+### Paso 4.5: Ejecutar los tests de widget
 
 ```bash
 flutter test test/screens/pantalla_configuracion_test.dart
@@ -466,53 +459,12 @@ flutter test test/screens/pantalla_configuracion_test.dart
 
 ---
 
-## 📦 Estructura de Archivos Final
+## Estructura de Archivos Final
 
-Después de seguir esta guía completa, tu proyecto debería tener esta estructura:
-
-```
-lib/
-├── main.dart (rutas actualizadas)
-├── models/
-│   ├── mensaje.dart
-│   └── usuario.dart (nuevo modelo de ejemplo)
-├── screens/
-│   ├── pantalla_chat.dart (con nuevo botón)
-│   ├── pantalla_ayuda.dart
-│   ├── pantalla_informes.dart (usando GraficoSemanal)
-│   ├── pantalla_lista_chats.dart
-│   └── pantalla_configuracion.dart (nueva pantalla)
-├── viewmodels/
-│   └── chat_view_model.dart
-├── widgets/
-│   ├── boton_personalizado.dart
-│   ├── menu.dart (con nuevo elemento)
-│   ├── message_bubble.dart
-│   └── grafico_barra.dart
-└── components/
-    └── grafico/
-        ├── barra_grafico.dart (widget base)
-        └── grafico_semanal.dart (widget compuesto)
-
-test/
-├── models/
-│   ├── mensaje_test.dart
-│   └── usuario_test.dart (nuevo test unitario)
-├── screens/
-│   ├── pantalla_chat_test.dart
-│   └── pantalla_configuracion_test.dart (nuevo test de widget)
-└── components/
-    └── grafico_semanal_test.dart (test del componente compuesto)
-
-doc/
-└── api/
-    ├── index.html (documentación generada con dart doc)
-    └── ... (más archivos de documentación)
-```
 
 ---
 
-## 🎯 Resumen de Comandos Útiles
+## Resumen de Comandos Útiles
 
 ```bash
 # Ejecutar la aplicación
@@ -550,7 +502,7 @@ flutter pub get
 
 ---
 
-## ✅ Checklist de Verificación
+## Checklist de Verificación
 
 ### Al añadir un botón:
 - [ ] He usado `BotonPersonalizado` o creado un widget reutilizable
@@ -581,7 +533,7 @@ flutter pub get
 
 ---
 
-## 📚 Recursos Adicionales
+## Recursos Adicionales
 
 - [Documentación oficial de Flutter Testing](https://docs.flutter.dev/testing)
 - [Widget Testing en Flutter](https://docs.flutter.dev/cookbook/testing/widget/introduction)
@@ -594,7 +546,7 @@ flutter pub get
 
 Cuando tienes un widget que se usa repetidamente, es mejor crear un componente compuesto que encapsule toda su lógica.
 
-### ✅ Paso 5.1: Identificar la necesidad
+### Paso 5.1: Identificar la necesidad
 
 Por ejemplo, si usas múltiples `BarraGrafico` para mostrar estadísticas semanales, puedes crear un widget `GraficoSemanal` que las agrupe.
 
@@ -614,7 +566,7 @@ Row(
 )
 ```
 
-### ✅ Paso 5.2: Crear la estructura del componente
+### Paso 5.2: Crear la estructura del componente
 
 Organiza tus componentes en una carpeta específica:
 
@@ -626,7 +578,7 @@ lib/
 │       └── grafico_semanal.dart (widget compuesto)
 ```
 
-### ✅ Paso 5.3: Implementar el componente compuesto
+### Paso 5.3: Implementar el componente compuesto
 
 **Archivo:** `lib/components/grafico/grafico_semanal.dart`
 
@@ -683,7 +635,7 @@ class GraficoSemanal extends StatelessWidget {
 }
 ```
 
-### ✅ Paso 5.4: Usar el componente en tu pantalla
+### Paso 5.4: Usar el componente en tu pantalla
 
 **Antes (en `pantalla_informes.dart`):**
 
@@ -717,15 +669,9 @@ GraficoSemanal(
 )
 ```
 
-### ✅ Paso 5.5: Ventajas del empaquetado
 
-- ✨ **Código más limpio**: Menos repetición
-- 🔄 **Reutilizable**: Puedes usarlo en múltiples pantallas
-- 🛠️ **Mantenible**: Cambios en un solo lugar
-- 📝 **Mejor documentación**: Comentarios centralizados
-- 🧪 **Fácil de probar**: Un solo widget para testear
 
-### ✅ Paso 5.6: Crear un test para el componente compuesto
+### Paso 5.5: Crear un test para el componente compuesto
 
 **Archivo:** `test/components/grafico_semanal_test.dart`
 
@@ -766,13 +712,13 @@ void main() {
 
 DartDoc genera documentación HTML profesional a partir de tus comentarios `///`.
 
-### 🧾 ¿Qué es DartDoc?
+### ¿Qué es DartDoc?
 
 Es una herramienta que convierte tus comentarios de documentación en un sitio web navegable, similar a la documentación oficial de Flutter.
 
-### ✅ Paso 6.1: Asegurarse de tener comentarios correctos
+### Paso 6.1: Asegurarse de tener comentarios correctos
 
-**✅ Comentarios válidos (ya los estás usando):**
+**Comentarios válidos (ya los estás usando):**
 
 ```dart
 /// ViewModel que gestiona la lógica del chat.
@@ -790,14 +736,14 @@ class ChatViewModel extends ChangeNotifier {
 }
 ```
 
-**❌ Comentarios que NO generan documentación:**
+**Comentarios que NO generan documentación:**
 
 ```dart
 // Esto es un comentario normal, no genera doc
 /* Esto tampoco */
 ```
 
-### ✅ Paso 6.2: Generar la documentación
+### Paso 6.2: Generar la documentación
 
 Desde la raíz del proyecto (donde está `pubspec.yaml`):
 
@@ -805,9 +751,9 @@ Desde la raíz del proyecto (donde está `pubspec.yaml`):
 dart doc
 ```
 
-⏳ El proceso puede tardar unos segundos o minutos dependiendo del tamaño del proyecto.
+El proceso puede tardar unos segundos o minutos dependiendo del tamaño del proyecto.
 
-### ✅ Paso 6.3: Ver la documentación generada
+### Paso 6.3: Ver la documentación generada
 
 La documentación se genera en:
 
@@ -828,15 +774,15 @@ open doc/api/index.html
 xdg-open doc/api/index.html
 ```
 
-🎉 Verás una página web profesional con toda tu documentación organizada por clases, métodos y propiedades.
+Verás una página web profesional con toda tu documentación organizada por clases, métodos y propiedades.
 
-### ✅ Paso 6.4: Solucionar problemas comunes
+### Paso 6.4: Solucionar problemas comunes
 
-#### ⚠️ Error: "No dartdoc comments found"
+#### Error: "No dartdoc comments found"
 
 Esto es solo una advertencia. La documentación se genera igual, simplemente no encontró comentarios en algunos archivos.
 
-#### ⚠️ Error por dependencias
+#### Error por dependencias
 
 Si `dart doc` no está instalado o da error:
 
@@ -851,9 +797,9 @@ dart pub global activate dartdoc
 dart doc
 ```
 
-### ✅ Paso 6.5: Buenas prácticas de documentación
+### Paso 6.5: Buenas prácticas de documentación
 
-#### 1️⃣ Documenta clases y métodos públicos
+#### 1️.Documenta clases y métodos públicos
 
 ```dart
 /// Botón circular personalizado con icono y fondo de color.
@@ -875,7 +821,7 @@ class BotonPersonalizado extends StatelessWidget {
 }
 ```
 
-#### 2️⃣ Documenta parámetros importantes
+#### 2️.Documenta parámetros importantes
 
 ```dart
 /// Crea una instancia de [BotonPersonalizado].
@@ -891,7 +837,7 @@ const BotonPersonalizado({
 });
 ```
 
-#### 3️⃣ Usa referencias a otras clases con corchetes
+#### 3️.Usa referencias a otras clases con corchetes
 
 ```dart
 /// Utiliza [MenuLateral] para la navegación.
@@ -902,7 +848,7 @@ class PantallaChat extends StatefulWidget {
 }
 ```
 
-#### 4️⃣ Incluye ejemplos de código
+#### 4️.Incluye ejemplos de código
 
 ````dart
 /// Muestra un gráfico de barras.
@@ -920,7 +866,7 @@ class BarraGrafico extends StatelessWidget {
 }
 ````
 
-#### 5️⃣ Documenta excepciones o comportamientos especiales
+#### 5️.Documenta excepciones o comportamientos especiales
 
 ```dart
 /// Envía un mensaje al chat.
@@ -935,146 +881,3 @@ void enviarMensaje(String texto) {
 }
 ```
 
-### ✅ Paso 6.6: Estructura de la documentación generada
-
-```
-doc/api/
-├── index.html                    # Página principal
-├── index.json                    # Índice de búsqueda
-├── categories.json               # Categorías
-├── main/                         # Documentación del main
-├── models_mensaje/               # Documentación del modelo Mensaje
-├── screens_pantalla_chat/        # Documentación de PantallaChat
-├── widgets_boton_personalizado/  # Documentación de widgets
-└── static-assets/                # CSS, JS, imágenes
-```
-
-### ✅ Paso 6.7: Añadir la documentación al .gitignore
-
-La documentación generada no debe subirse a Git:
-
-```gitignore
-# Añadir en .gitignore
-doc/api/
-```
-
-Para compartir la documentación, genera en local o usa CI/CD para publicarla automáticamente.
-
-### 🎯 Ejemplo completo de clase bien documentada
-
-```dart
-import 'package:flutter/material.dart';
-
-/// Widget compuesto que muestra un gráfico de barras semanal.
-///
-/// Este componente encapsula múltiples [BarraGrafico] y gestiona
-/// su disposición y espaciado automáticamente. Es especialmente útil
-/// para visualizar estadísticas de actividad semanal.
-///
-/// ## Características
-/// 
-/// - Disposición automática de barras
-/// - Soporte para accesibilidad con [Semantics]
-/// - Diseño responsive que se adapta al espacio disponible
-///
-/// ## Uso básico
-///
-/// ```dart
-/// GraficoSemanal(
-///   datos: [
-///     {'dia': 'L', 'porcentaje': 0.3, 'cantidad': '30'},
-///     {'dia': 'M', 'porcentaje': 0.5, 'cantidad': '50'},
-///   ],
-/// )
-/// ```
-///
-/// ## Formato de datos
-///
-/// Cada elemento de [datos] debe ser un Map con:
-/// - `dia`: String con la abreviatura del día (ej: 'L', 'M', 'X')
-/// - `porcentaje`: double entre 0.0 y 1.0 que define la altura relativa
-/// - `cantidad`: String con el valor numérico a mostrar
-///
-/// Ver también: [BarraGrafico], [PantallaInformes]
-class GraficoSemanal extends StatelessWidget {
-  /// Lista de datos para cada barra del gráfico.
-  ///
-  /// No debe estar vacía. Cada mapa debe contener las claves
-  /// 'dia', 'porcentaje' y 'cantidad'.
-  final List<Map<String, dynamic>> datos;
-
-  /// Crea una instancia de [GraficoSemanal].
-  ///
-  /// El parámetro [datos] es obligatorio y no debe estar vacío.
-  ///
-  /// Ejemplo:
-  /// ```dart
-  /// const GraficoSemanal(
-  ///   datos: [
-  ///     {'dia': 'L', 'porcentaje': 0.5, 'cantidad': '50'},
-  ///   ],
-  /// )
-  /// ```
-  const GraficoSemanal({
-    super.key,
-    required this.datos,
-  }) : assert(datos.length > 0, 'La lista de datos no puede estar vacía');
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      label: 'Gráfico de barras mostrando estadísticas de la semana',
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: datos.map((dato) {
-          return BarraGrafico(
-            dia: dato['dia'] as String,
-            porcentaje: dato['porcentaje'] as double,
-            cantidad: dato['cantidad'] as String,
-          );
-        }).toList(),
-      ),
-    );
-  }
-}
-```
-
----
-
-## 💡 Consejos Finales
-
-1. **Mantén la consistencia**: Sigue los patrones existentes en el código
-2. **Documenta tu código**: Usa comentarios /// para documentación DartDoc
-3. **Prueba siempre**: Crea tests para nuevas funcionalidades
-4. **Accesibilidad**: Usa widgets Semantics para mejorar la experiencia
-5. **Reutiliza componentes**: Aprovecha widgets existentes como `BotonPersonalizado`
-6. **Nomenclatura clara**: Usa nombres descriptivos en español (siguiendo el patrón del proyecto)
-7. **Empaqueta componentes**: Crea widgets compuestos para reducir repetición
-8. **Genera documentación**: Ejecuta `dart doc` regularmente para mantener la documentación actualizada
-
----
-
-## 📋 Checklist Final Extendido
-
-### Al empaquetar un componente:
-- [ ] He identificado código repetitivo que puede componerse
-- [ ] He creado una carpeta organizada en `lib/components/`
-- [ ] He documentado el componente con comentarios `///`
-- [ ] He añadido ejemplos de uso en la documentación
-- [ ] He creado tests para el componente compuesto
-- [ ] El componente recibe datos como parámetros (no hardcodeados)
-- [ ] He añadido Semantics para accesibilidad
-
-### Al documentar con DartDoc:
-- [ ] Todos los elementos públicos tienen comentarios `///`
-- [ ] He incluido ejemplos de código con ````dart```
-- [ ] He usado `[NombreClase]` para referencias
-- [ ] He documentado parámetros, excepciones y comportamientos especiales
-- [ ] He generado la documentación con `dart doc` sin errores
-- [ ] La documentación es clara y útil para otros desarrolladores
-- [ ] He añadido `doc/api/` al `.gitignore`
-
----
-
-¡Ahora estás listo para extender la aplicación Flutter Chat con componentes profesionales y documentación completa! 🚀
